@@ -1,0 +1,37 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>OpenSesame.Server</AssemblyName>
+    <RootNamespace>OpenSesame.Server</RootNamespace>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <OutputType>Library</OutputType>
+    <Version>1.0.0</Version>
+    <SptPackageVersion>5.0.0</SptPackageVersion>
+  </PropertyGroup>
+
+  <!-- Package set and layout follow the SPT 5.0 mod setup used by LotsofLoot (MIT). -->
+  <ItemGroup>
+    <PackageReference Include="SPTushonka.Common" Version="$(SptPackageVersion)" />
+    <PackageReference Include="SPTushonka.DI" Version="$(SptPackageVersion)" />
+    <PackageReference Include="SPTushonka.Reflection" Version="$(SptPackageVersion)" />
+    <PackageReference Include="SPTushonka.Server.Core" Version="$(SptPackageVersion)" />
+    <PackageReference Include="SPTushonka.Server.Web" Version="$(SptPackageVersion)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="config.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Drop build-only files from the output so the folder can be copied into user/mods as it is. -->
+  <Target Name="CleanUnwantedFiles" AfterTargets="Build">
+    <ItemGroup>
+      <UnwantedFiles Include="$(OutputPath)*.pdb;$(OutputPath)*.deps.json;$(OutputPath)*.endpoints.json;$(OutputPath)*.runtimeconfig.*;$(OutputPath)*.staticwebassets.*" />
+    </ItemGroup>
+    <Delete Files="@(UnwantedFiles)" />
+  </Target>
+
+</Project>

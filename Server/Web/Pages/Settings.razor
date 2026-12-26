@@ -1,0 +1,141 @@
+@page "/opensesame"
+@attribute [Authorize(Policy = "Administrator")]
+@layout BaseMudBlazorLayout
+@inject ConfigService ConfigService
+
+<PageTitle>Open Sesame</PageTitle>
+
+<style>
+    .os-fields { margin-bottom: 24px; }
+    .os-field {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 4px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .os-field-text { display: flex; flex-direction: column; min-width: 0; }
+    .os-field-label { font-weight: 600; font-size: 0.9rem; }
+    .os-field-desc { font-size: 0.78rem; opacity: 0.6; margin-top: 2px; }
+    .os-field-control { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .os-switch-state { font-size: 0.75rem; opacity: 0.7; min-width: 20px; text-align: right; }
+</style>
+
+<MudContainer MaxWidth="MaxWidth.Medium" Class="mt-6 mb-6">
+    <MudText Typo="Typo.h4" GutterBottom="true">Open Sesame</MudText>
+    <MudText Class="mb-4">
+        Pick which ammo and melee weapons force open doors.<br />
+        Put one item ID per line.<br />
+        Look up IDs on <MudLink Href="https://tarkynator.com" Target="_blank">Tarkynator</MudLink>
+        or copy them from the client log (BepInEx/LogOutput.log, lines starting with "[OpenSesame] door hit").<br />
+        Changes apply to the next raid you load.
+    </MudText>
+
+    <div class="os-fields">
+        <SettingSwitch Label="Enabled"
+                       Description="Turns Open Sesame on or off."
+                       @bind-Value="enabled" />
+
+        <SettingSwitch Label="Keycard doors can be opened"
+                       Description="Keycard doors open the same way as key-locked doors. Blacklisted keys and keycards still stay locked."
+                       @bind-Value="allowKeycardDoors" />
+
+        <SettingSwitch Label="Blast open any door"
+                       Description="Any door opens with the listed ammo and melee weapons, even doors without a key. Keycard doors stay closed: also enable &quot;Keycard doors can be opened&quot; to open them. Blacklisted keys and doors still stay closed."
+                       @bind-Value="blastAnyDoor" />
+
+        <SettingSwitch Label="Ignore Key/Keycard list"
+                       Description="Ignores the blacklists below (keys, keycards and doors), so those doors open too. Your lists are kept, so you can switch this off again."
+                       @bind-Value="ignoreBlacklists" />
+    </div>
+
+    <MudTextField T="string" @bind-Value="ammoText" Label="Ammo that opens doors" Variant="Variant.Outlined"
+                  Lines="8" Sizing="InputSizing.Auto" HelperText="Ammo template IDs, one per line" Class="mb-4" />
+
+    <MudTextField T="string" @bind-Value="meleeText" Label="Melee weapons that open doors" Variant="Variant.Outlined"
+                  Lines="5" Sizing="InputSizing.Auto" HelperText="Melee weapon template IDs, one per line" Class="mb-4" />
+
+    <MudTextField T="string" @bind-Value="keyBlacklistText" Label="Blacklisted keys and keycards" Variant="Variant.Outlined"
+                  Lines="5" Sizing="InputSizing.Auto" HelperText="Doors that use these key or keycard IDs are never opened" Class="mb-4" />
+
+    <MudTextField T="string" @bind-Value="doorBlacklistText" Label="Blacklisted doors (optional)" Variant="Variant.Outlined"
+                  Lines="3" Sizing="InputSizing.Auto" HelperText="Door IDs, as printed in the client log" Class="mb-4" />
+
+    <div class="d-flex align-center">
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveAsync">Save</MudButton>
+        <MudButton Variant="Variant.Text" Class="ml-2" OnClick="Reload">Reset to saved</MudButton>
+        <MudText Class="ml-4" Color="@statusColor">@status</MudText>
+    </div>
+</MudContainer>
+
+@code {
+    private bool enabled;
+    private bool allowKeycardDoors;
+    private bool blastAnyDoor;
+    private bool ignoreBlacklists;
+    private string ammoText = "";
+    private string meleeText = "";
+    private string keyBlacklistText = "";
+    private string doorBlacklistText = "";
+    private string status = "";
+    private Color statusColor = Color.Default;
+
+    protected override void OnInitialized() => Reload();
+
+    private void Reload()
+    {
+        var config = ConfigService.Config;
+        enabled = config.Enabled;
+        allowKeycardDoors = config.AllowKeycardDoors;
+        blastAnyDoor = config.BlastAnyDoor;
+        ignoreBlacklists = config.IgnoreBlacklists;
+        ammoText = string.Join("\n", config.AmmoTemplateIds);
+        meleeText = string.Join("\n", config.MeleeWeaponTemplateIds);
+        keyBlacklistText = string.Join("\n", config.BlacklistedKeyIds);
+        doorBlacklistText = string.Join("\n", config.BlacklistedDoorIds);
+        status = "";
+    }
+
+    private static List<string> ParseLines(string text) =>
+        text.Split(['\n', '\r', ',', ';'], StringSplitOptions.RemoveEmptyEntries)
+            .Select(line => line.Trim())
+            .Where(line => line.Length > 0)
+            .Distinct(StringComparer.OrdinalIgnoreCase)
+            .ToList();
+
+    private static bool IsTemplateId(string value) =>
+        value.Length == 24 && value.All(Uri.IsHexDigit);
+
+    private async Task SaveAsync()
+    {
+        var ammo = ParseLines(ammoText);
+        var melee = ParseLines(meleeText);
+        var keys = ParseLines(keyBlacklistText);
+        var doors = ParseLines(doorBlacklistText);
+
+        // Door ids are free text ("00121" exists), but item ids must be 24 hex characters.
+        var invalid = ammo.Concat(melee).Concat(keys).Where(id => !IsTemplateId(id)).ToList();
+        if (invalid.Count > 0)
+        {
+            status = $"Not saved. These are not valid item IDs: {string.Join(", ", invalid)}";
+            statusColor = Color.Error;
+            return;
+        }
+
+        await ConfigService.SaveAsync(new OpenSesameConfig
+        {
+            Enabled = enabled,
+            AllowKeycardDoors = allowKeycardDoors,
+            BlastAnyDoor = blastAnyDoor,
+            IgnoreBlacklists = ignoreBlacklists,
+            AmmoTemplateIds = ammo,
+            MeleeWeaponTemplateIds = melee,
+            BlacklistedKeyIds = keys,
+            BlacklistedDoorIds = doors,
+        });
+
+        status = "Saved.";
+        statusColor = Color.Success;
+    }
+}

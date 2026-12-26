@@ -1,0 +1,24 @@
+@* One on/off setting on a line: name and description on the left, state and switch on the right. *@
+
+<div class="os-field">
+    <div class="os-field-text">
+        <span class="os-field-label">@Label</span>
+        @if (!string.IsNullOrEmpty(Description))
+        {
+            <span class="os-field-desc">@Description</span>
+        }
+    </div>
+
+    <div class="os-field-control">
+        <span class="os-switch-state">@(Value ? "On" : "Off")</span>
+        <MudSwitch T="bool" Value="Value" ValueChanged="ValueChanged" Color="Color.Warning" Size="Size.Small" aria-label="@Label" />
+    </div>
+</div>
+
+@code {
+    [Parameter, EditorRequired] public required string Label { get; set; }
+    [Parameter] public string? Description { get; set; }
+
+    [Parameter] public bool Value { get; set; }
+    [Parameter] public EventCallback<bool> ValueChanged { get; set; }
+}

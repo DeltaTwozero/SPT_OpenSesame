@@ -1,0 +1,24 @@
+{
+  "enabled": true,
+  "allowKeycardDoors": false,
+  "blastAnyDoor": false,
+  "ignoreBlacklists": false,
+  "ammoTemplateIds": [
+    "5d6e68a8a4b9360b6c0d54e2",
+    "5d6e6869a4b9361c140bcfde",
+    "5d6e68c4a4b9361b93413f79",
+    "5d6e689ca4b9361bc8618956",
+    "660137ef76c1b56143052be8",
+    "660137d8481cc6907a0c5cda",
+    "67dc212493ce32834b0fa446",
+    "67dc255ee3028a8b120efc48",
+    "67dc2648ba5b79876906a166",
+    "5e85aa1a988a8701445df1f5"
+  ],
+  "meleeWeaponTemplateIds": [
+    "5c07df7f0db834001b73588a",
+    "5c0126f40db834002a125382"
+  ],
+  "blacklistedKeyIds": [],
+  "blacklistedDoorIds": []
+}
