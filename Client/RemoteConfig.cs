@@ -4,9 +4,9 @@ using System.Text.Json;
 using System.Text.Json.Serialization;
 using SPTushonka.Common.Http;
 
-namespace OpenSesame
+namespace OpenWide
 {
-    /// <summary>Shape of the JSON the server mod serves at /opensesame/config.</summary>
+    /// <summary>Shape of the JSON the server mod serves at /openwide/config.</summary>
     internal sealed class RemoteConfigDto
     {
         [JsonPropertyName("enabled")] public bool Enabled { get; set; } = true;
@@ -62,7 +62,7 @@ namespace OpenSesame
         {
             try
             {
-                var json = RequestHandler.GetJson("/opensesame/config");
+                var json = RequestHandler.GetJson("/openwide/config");
                 var dto = JsonSerializer.Deserialize<RemoteConfigDto>(json);
                 if (dto == null)
                 {
@@ -88,7 +88,7 @@ namespace OpenSesame
                 _enabled = false;
                 if (!_warned)
                 {
-                    Plugin.LogSource.LogWarning("[OpenSesame] Could not load the config from the server (is the server mod installed?): " + e.Message);
+                    Plugin.LogSource.LogWarning("[OpenWide] Could not load the config from the server (is the server mod installed?): " + e.Message);
                     _warned = true;
                 }
             }

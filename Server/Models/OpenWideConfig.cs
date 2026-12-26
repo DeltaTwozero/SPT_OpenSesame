@@ -1,12 +1,12 @@
 using System.Text.Json.Serialization;
 
-namespace OpenSesame.Server.Models;
+namespace OpenWide.Server.Models;
 
 /// <summary>
-/// Everything the client needs. Served as JSON from /opensesame/config.
+/// Everything the client needs. Served as JSON from /openwide/config.
 /// All lists hold item template ids (24 character hex).
 /// </summary>
-public sealed class OpenSesameConfig
+public sealed class OpenWideConfig
 {
     [JsonPropertyName("enabled")]
     public bool Enabled { get; set; } = true;

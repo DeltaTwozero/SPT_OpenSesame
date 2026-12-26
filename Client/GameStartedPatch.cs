@@ -2,7 +2,7 @@ using System.Reflection;
 using EFT;
 using SPTushonka.Reflection.Patching;
 
-namespace OpenSesame
+namespace OpenWide
 {
     /// <summary>Re-reads the server config at the start of every raid, so SIC changes apply without a restart.</summary>
     internal class GameStartedPatch : ModulePatch

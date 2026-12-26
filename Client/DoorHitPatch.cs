@@ -7,7 +7,7 @@ using EFT.Interactive;
 using EFT.InventoryLogic;
 using SPTushonka.Reflection.Patching;
 
-namespace OpenSesame
+namespace OpenWide
 {
     /// <summary>
     /// Opens key-locked doors with one hit when the ammo (or melee weapon) is on the server's list.
@@ -58,7 +58,7 @@ namespace OpenSesame
                 if (Plugin.LogDoorHits.Value)
                 {
                     Plugin.LogSource.LogWarning(
-                        $"[OpenSesame] door hit | damageType={damageInfo.DamageType} ammoId={ammoId} weaponId={weaponId} " +
+                        $"[OpenWide] door hit | damageType={damageInfo.DamageType} ammoId={ammoId} weaponId={weaponId} " +
                         $"doorId={door.Id} keyId={door.KeyId} key={DescribeKey(door.KeyId)} state={door.DoorState} material={collider.TypeOfMaterial}");
                 }
 
@@ -109,7 +109,7 @@ namespace OpenSesame
             }
             catch (Exception e)
             {
-                Plugin.LogSource.LogError("[OpenSesame] hit patch failed: " + e);
+                Plugin.LogSource.LogError("[OpenWide] hit patch failed: " + e);
             }
         }
 
@@ -122,7 +122,7 @@ namespace OpenSesame
             if (Plugin.LogDoorHits.Value)
             {
                 Plugin.LogSource.LogWarning(
-                    $"[OpenSesame] container hit | type={container.GetType().Name} damageType={damageInfo.DamageType} ammoId={ammoId} weaponId={weaponId} " +
+                    $"[OpenWide] container hit | type={container.GetType().Name} damageType={damageInfo.DamageType} ammoId={ammoId} weaponId={weaponId} " +
                     $"containerId={container.Id} keyId={container.KeyId} key={DescribeKey(container.KeyId)} state={container.DoorState} " +
                     $"object={name} collider={colliderName} safe={isSafe}");
             }

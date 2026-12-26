@@ -3,10 +3,10 @@ using BepInEx.Configuration;
 using BepInEx.Logging;
 using BepInEx.Unity.IL2CPP;
 
-namespace OpenSesame
+namespace OpenWide
 {
     // Same GUID as the server mod, so the Forge treats them as one mod.
-    [BepInPlugin("com.vrdoktor.opensesame", "VRDoktor-OpenSesame", "1.0.0")]
+    [BepInPlugin("com.vrdoktor.openwide", "VRDoktor-OpenWide", "1.0.0")]
     [BepInDependency("com.sptushonka.core")]
     public class Plugin : BasePlugin
     {

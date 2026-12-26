@@ -2,8 +2,8 @@
 
   <PropertyGroup>
     <TargetFramework>net10.0</TargetFramework>
-    <AssemblyName>OpenSesame</AssemblyName>
-    <RootNamespace>OpenSesame</RootNamespace>
+    <AssemblyName>OpenWide</AssemblyName>
+    <RootNamespace>OpenWide</RootNamespace>
     <Description>Force open key-locked doors with configured ammo and melee weapons</Description>
     <Version>1.0.0</Version>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>

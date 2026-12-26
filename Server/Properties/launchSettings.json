@@ -1,6 +1,6 @@
 {
   "profiles": {
-    "OpenSesame.Server": {
+    "OpenWide.Server": {
       "commandName": "Project",
       "launchBrowser": true,
       "environmentVariables": {

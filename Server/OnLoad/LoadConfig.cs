@@ -1,8 +1,8 @@
-using OpenSesame.Server.Services;
+using OpenWide.Server.Services;
 using SPTarkov.DI.Annotations;
 using SPTarkov.Server.Core.DI;
 
-namespace OpenSesame.Server.OnLoad;
+namespace OpenWide.Server.OnLoad;
 
 [Injectable(TypePriority = OnLoadOrder.Preload)]
 public class LoadConfig(ConfigService configService) : IOnLoad
