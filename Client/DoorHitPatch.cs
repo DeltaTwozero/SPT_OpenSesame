@@ -37,15 +37,23 @@ namespace OpenSesame
                 }
 
                 var door = collider.GetComponentInParent<Door>();
-                if (door == null)
-                {
-                    return;
-                }
 
                 var weapon = damageInfo.Weapon;
                 var weaponId = weapon != null ? weapon.TemplateId.ToString() : string.Empty;
                 // SourceId can be null (melee, some shotgun/other damage sources).
                 var ammoId = damageInfo.SourceId?.ToString() ?? string.Empty;
+
+                if (door == null)
+                {
+                    // Car trunks and safes are both "Trunk" objects (not doors).
+                    var other = collider.GetComponentInParent<WorldInteractiveObject>();
+                    if (other != null)
+                    {
+                        HandleContainer(other, damageInfo, ammoId, weaponId, collider.name);
+                    }
+
+                    return;
+                }
 
                 if (Plugin.LogDoorHits.Value)
                 {
@@ -103,6 +111,78 @@ namespace OpenSesame
             {
                 Plugin.LogSource.LogError("[OpenSesame] hit patch failed: " + e);
             }
+        }
+
+        // Locked containers (car trunks, safes, ...). Safes and other containers have separate switches.
+        private static void HandleContainer(WorldInteractiveObject container, DamageInfo damageInfo, string ammoId, string weaponId, string colliderName)
+        {
+            var name = PathOf(container.transform);
+            var isSafe = name.IndexOf("safe", StringComparison.OrdinalIgnoreCase) >= 0;
+
+            if (Plugin.LogDoorHits.Value)
+            {
+                Plugin.LogSource.LogWarning(
+                    $"[OpenSesame] container hit | type={container.GetType().Name} damageType={damageInfo.DamageType} ammoId={ammoId} weaponId={weaponId} " +
+                    $"containerId={container.Id} keyId={container.KeyId} key={DescribeKey(container.KeyId)} state={container.DoorState} " +
+                    $"object={name} collider={colliderName} safe={isSafe}");
+            }
+
+            RemoteConfig.EnsureLoaded();
+            if (!RemoteConfig.Enabled)
+            {
+                return;
+            }
+
+            // "Open containers" and "Open safes" blast open any trunk or safe, locked or just shut.
+            if (container.DoorState != EDoorState.Locked && container.DoorState != EDoorState.Shut)
+            {
+                return;
+            }
+
+            if (isSafe ? !RemoteConfig.OpenSafes : !RemoteConfig.OpenContainers)
+            {
+                return;
+            }
+
+            var matches = damageInfo.DamageType == EDamageType.Melee
+                ? weaponId.Length > 0 && RemoteConfig.IsBreachMelee(weaponId)
+                : RemoteConfig.IsBreachAmmo(ammoId);
+            if (!matches)
+            {
+                return;
+            }
+
+            var hasKey = !string.IsNullOrEmpty(container.KeyId);
+            if (!RemoteConfig.IgnoreBlacklists
+                && ((hasKey && RemoteConfig.IsBlacklistedKey(container.KeyId)) || RemoteConfig.IsBlacklistedDoor(container.Id)))
+            {
+                return;
+            }
+
+            // Containers that need a keycard follow the keycard switch, same as doors.
+            if (hasKey && !RemoteConfig.AllowKeycards && !IsPlainKey(container.KeyId))
+            {
+                return;
+            }
+
+            var player = damageInfo.Player.AIData.Player;
+            container.DoorState = EDoorState.Shut;
+            var usesAnimation = container.interactWithoutAnimation;
+            container.interactWithoutAnimation = true;
+            player.CurrentManagedState.ExecuteDoorInteraction(container, new InteractionResult(EInteractionType.Open), null, player);
+            container.interactWithoutAnimation = usesAnimation;
+        }
+
+        private static string PathOf(UnityEngine.Transform t)
+        {
+            var path = t.name;
+            for (var i = 0; i < 4 && t.parent != null; i++)
+            {
+                t = t.parent;
+                path = t.name + "/" + path;
+            }
+
+            return path;
         }
 
         private static bool IsPlainKey(string keyId)

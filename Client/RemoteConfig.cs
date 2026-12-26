@@ -13,6 +13,8 @@ namespace OpenSesame
         [JsonPropertyName("allowKeycardDoors")] public bool AllowKeycardDoors { get; set; }
         [JsonPropertyName("blastAnyDoor")] public bool BlastAnyDoor { get; set; }
         [JsonPropertyName("ignoreBlacklists")] public bool IgnoreBlacklists { get; set; }
+        [JsonPropertyName("openContainers")] public bool OpenContainers { get; set; }
+        [JsonPropertyName("openSafes")] public bool OpenSafes { get; set; }
         [JsonPropertyName("ammoTemplateIds")] public List<string> AmmoTemplateIds { get; set; } = new();
         [JsonPropertyName("meleeWeaponTemplateIds")] public List<string> MeleeWeaponTemplateIds { get; set; } = new();
         [JsonPropertyName("blacklistedKeyIds")] public List<string> BlacklistedKeyIds { get; set; } = new();
@@ -30,6 +32,8 @@ namespace OpenSesame
         private static bool _allowKeycards;
         private static bool _blastAny;
         private static bool _ignoreBlacklists;
+        private static bool _openContainers;
+        private static bool _openSafes;
         private static bool _loaded;
         private static bool _warned;
 
@@ -37,6 +41,8 @@ namespace OpenSesame
         internal static bool AllowKeycards => _allowKeycards;
         internal static bool BlastAny => _blastAny;
         internal static bool IgnoreBlacklists => _ignoreBlacklists;
+        internal static bool OpenContainers => _openContainers;
+        internal static bool OpenSafes => _openSafes;
 
         internal static bool IsBreachAmmo(string ammoId) => _ammo.Contains(ammoId);
         internal static bool IsBreachMelee(string weaponId) => _melee.Contains(weaponId);
@@ -67,6 +73,8 @@ namespace OpenSesame
                 _allowKeycards = dto.AllowKeycardDoors;
                 _blastAny = dto.BlastAnyDoor;
                 _ignoreBlacklists = dto.IgnoreBlacklists;
+                _openContainers = dto.OpenContainers;
+                _openSafes = dto.OpenSafes;
                 _ammo = new HashSet<string>(dto.AmmoTemplateIds, StringComparer.OrdinalIgnoreCase);
                 _melee = new HashSet<string>(dto.MeleeWeaponTemplateIds, StringComparer.OrdinalIgnoreCase);
                 _keys = new HashSet<string>(dto.BlacklistedKeyIds, StringComparer.OrdinalIgnoreCase);

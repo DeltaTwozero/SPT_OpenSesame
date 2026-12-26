@@ -23,6 +23,14 @@ public sealed class OpenSesameConfig
     [JsonPropertyName("ignoreBlacklists")]
     public bool IgnoreBlacklists { get; set; } = false;
 
+    /// <summary>Locked containers such as car trunks can be opened by shooting or hitting them.</summary>
+    [JsonPropertyName("openContainers")]
+    public bool OpenContainers { get; set; } = false;
+
+    /// <summary>Locked safes can be opened by shooting or hitting them.</summary>
+    [JsonPropertyName("openSafes")]
+    public bool OpenSafes { get; set; } = false;
+
     /// <summary>Ammo that opens a key-locked door when it hits one.</summary>
     [JsonPropertyName("ammoTemplateIds")]
     public List<string> AmmoTemplateIds { get; set; } = [];

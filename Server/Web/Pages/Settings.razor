@@ -46,8 +46,16 @@
                        @bind-Value="blastAnyDoor" />
 
         <SettingSwitch Label="Ignore Key/Keycard list"
-                       Description="Ignores the blacklists below (keys, keycards and doors), so those doors open too. Your lists are kept, so you can switch this off again."
+                       Description="Ignores the blacklists below (keys, keycards and doors), so those doors open too. Your blacklists are kept, so you can switch this off again."
                        @bind-Value="ignoreBlacklists" />
+
+        <SettingSwitch Label="Open containers"
+                       Description="Any trunk, locked or not, opens when hit with the listed ammo and melee weapons."
+                       @bind-Value="openContainers" />
+
+        <SettingSwitch Label="Open safes"
+                       Description="Any safe, locked or not, opens when hit with the listed ammo and melee weapons."
+                       @bind-Value="openSafes" />
     </div>
 
     <MudTextField T="string" @bind-Value="ammoText" Label="Ammo that opens doors" Variant="Variant.Outlined"
@@ -74,6 +82,8 @@
     private bool allowKeycardDoors;
     private bool blastAnyDoor;
     private bool ignoreBlacklists;
+    private bool openContainers;
+    private bool openSafes;
     private string ammoText = "";
     private string meleeText = "";
     private string keyBlacklistText = "";
@@ -90,6 +100,8 @@
         allowKeycardDoors = config.AllowKeycardDoors;
         blastAnyDoor = config.BlastAnyDoor;
         ignoreBlacklists = config.IgnoreBlacklists;
+        openContainers = config.OpenContainers;
+        openSafes = config.OpenSafes;
         ammoText = string.Join("\n", config.AmmoTemplateIds);
         meleeText = string.Join("\n", config.MeleeWeaponTemplateIds);
         keyBlacklistText = string.Join("\n", config.BlacklistedKeyIds);
@@ -129,6 +141,8 @@
             AllowKeycardDoors = allowKeycardDoors,
             BlastAnyDoor = blastAnyDoor,
             IgnoreBlacklists = ignoreBlacklists,
+            OpenContainers = openContainers,
+            OpenSafes = openSafes,
             AmmoTemplateIds = ammo,
             MeleeWeaponTemplateIds = melee,
             BlacklistedKeyIds = keys,

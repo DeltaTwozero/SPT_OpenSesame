@@ -36,6 +36,8 @@ Start the server and open the Server Information Center, then choose **Open Sesa
 | Keycard doors can be opened | Off by default. Keycard doors open the same way as key-locked doors. |
 | Blast open any door | Off by default. Any door opens, including doors without a key. Keycard doors stay closed unless "Keycard doors can be opened" is also on. |
 | Ignore Key/Keycard list | Off by default. Ignores the blacklists (keys, keycards and doors) without deleting them. |
+| Open containers | Off by default. Any trunk, locked or not, opens when hit. Safes are a separate setting. |
+| Open safes | Off by default. Any safe, locked or not, opens when hit. |
 | Ammo that opens doors | Ammo template IDs that open doors. |
 | Melee weapons that open doors | Melee weapon template IDs that open doors with one hit. |
 | Blacklisted keys and keycards | Key and keycard IDs whose doors are never opened. |
