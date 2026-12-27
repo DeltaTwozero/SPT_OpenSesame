@@ -31,6 +31,10 @@ public sealed class OpenWideConfig
     [JsonPropertyName("openSafes")]
     public bool OpenSafes { get; set; } = false;
 
+    /// <summary>Any ammo and any melee weapon works. The ammo and melee lists are ignored but kept.</summary>
+    [JsonPropertyName("useAnyAmmo")]
+    public bool UseAnyAmmo { get; set; } = false;
+
     /// <summary>Ammo that opens a key-locked door when it hits one.</summary>
     [JsonPropertyName("ammoTemplateIds")]
     public List<string> AmmoTemplateIds { get; set; } = [];

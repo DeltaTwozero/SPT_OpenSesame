@@ -83,10 +83,7 @@ namespace OpenWide
                     return;
                 }
 
-                var matches = damageInfo.DamageType == EDamageType.Melee
-                    ? weaponId.Length > 0 && RemoteConfig.IsBreachMelee(weaponId)
-                    : RemoteConfig.IsBreachAmmo(ammoId);
-                if (!matches)
+                if (!CanBreach(damageInfo.DamageType, ammoId, weaponId))
                 {
                     return;
                 }
@@ -144,10 +141,7 @@ namespace OpenWide
                 return;
             }
 
-            var matches = damageInfo.DamageType == EDamageType.Melee
-                ? weaponId.Length > 0 && RemoteConfig.IsBreachMelee(weaponId)
-                : RemoteConfig.IsBreachAmmo(ammoId);
-            if (!matches)
+            if (!CanBreach(damageInfo.DamageType, ammoId, weaponId))
             {
                 return;
             }
@@ -171,6 +165,19 @@ namespace OpenWide
             container.interactWithoutAnimation = true;
             player.CurrentManagedState.ExecuteDoorInteraction(container, new InteractionResult(EInteractionType.Open), null, player);
             container.interactWithoutAnimation = usesAnimation;
+        }
+
+        // "Use any ammo" accepts every bullet and melee hit. Grenade fragments and explosions are not ammo, so they don't count.
+        private static bool CanBreach(EDamageType damageType, string ammoId, string weaponId)
+        {
+            if (RemoteConfig.UseAnyAmmo && (damageType == EDamageType.Bullet || damageType == EDamageType.Melee))
+            {
+                return true;
+            }
+
+            return damageType == EDamageType.Melee
+                ? weaponId.Length > 0 && RemoteConfig.IsBreachMelee(weaponId)
+                : RemoteConfig.IsBreachAmmo(ammoId);
         }
 
         private static string PathOf(UnityEngine.Transform t)

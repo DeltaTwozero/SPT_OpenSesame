@@ -39,6 +39,7 @@ Start the server and open the Server Information Center, then choose **Open Wide
 | Ignore Key/Keycard list | Off by default. Ignores the blacklists (keys, keycards and doors) without deleting them. |
 | Open containers | Off by default. Any trunk, locked or not, opens when hit. Safes are a separate setting. |
 | Open safes | Off by default. Any safe, locked or not, opens when hit. |
+| Use any ammo | Off by default. Any ammo and any melee weapon works. Ignores the ammo and melee lists without deleting them. |
 | Ammo that opens doors | Ammo template IDs that open doors. |
 | Melee weapons that open doors | Melee weapon template IDs that open doors with one hit. |
 | Blacklisted keys and keycards | Key and keycard IDs whose doors are never opened. |

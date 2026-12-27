@@ -15,6 +15,7 @@ namespace OpenWide
         [JsonPropertyName("ignoreBlacklists")] public bool IgnoreBlacklists { get; set; }
         [JsonPropertyName("openContainers")] public bool OpenContainers { get; set; }
         [JsonPropertyName("openSafes")] public bool OpenSafes { get; set; }
+        [JsonPropertyName("useAnyAmmo")] public bool UseAnyAmmo { get; set; }
         [JsonPropertyName("ammoTemplateIds")] public List<string> AmmoTemplateIds { get; set; } = new();
         [JsonPropertyName("meleeWeaponTemplateIds")] public List<string> MeleeWeaponTemplateIds { get; set; } = new();
         [JsonPropertyName("blacklistedKeyIds")] public List<string> BlacklistedKeyIds { get; set; } = new();
@@ -34,6 +35,7 @@ namespace OpenWide
         private static bool _ignoreBlacklists;
         private static bool _openContainers;
         private static bool _openSafes;
+        private static bool _useAnyAmmo;
         private static bool _loaded;
         private static bool _warned;
 
@@ -43,6 +45,7 @@ namespace OpenWide
         internal static bool IgnoreBlacklists => _ignoreBlacklists;
         internal static bool OpenContainers => _openContainers;
         internal static bool OpenSafes => _openSafes;
+        internal static bool UseAnyAmmo => _useAnyAmmo;
 
         internal static bool IsBreachAmmo(string ammoId) => _ammo.Contains(ammoId);
         internal static bool IsBreachMelee(string weaponId) => _melee.Contains(weaponId);
@@ -75,6 +78,7 @@ namespace OpenWide
                 _ignoreBlacklists = dto.IgnoreBlacklists;
                 _openContainers = dto.OpenContainers;
                 _openSafes = dto.OpenSafes;
+                _useAnyAmmo = dto.UseAnyAmmo;
                 _ammo = new HashSet<string>(dto.AmmoTemplateIds, StringComparer.OrdinalIgnoreCase);
                 _melee = new HashSet<string>(dto.MeleeWeaponTemplateIds, StringComparer.OrdinalIgnoreCase);
                 _keys = new HashSet<string>(dto.BlacklistedKeyIds, StringComparer.OrdinalIgnoreCase);

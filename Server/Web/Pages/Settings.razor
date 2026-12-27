@@ -56,6 +56,10 @@
         <SettingSwitch Label="Open safes"
                        Description="Any safe, locked or not, opens when hit with the listed ammo and melee weapons."
                        @bind-Value="openSafes" />
+
+        <SettingSwitch Label="Use any ammo"
+                       Description="Any ammo and any melee weapon works. Ignores the ammo and melee lists below. Your lists are kept, so you can switch this off again."
+                       @bind-Value="useAnyAmmo" />
     </div>
 
     <MudTextField T="string" @bind-Value="ammoText" Label="Ammo that opens doors" Variant="Variant.Outlined"
@@ -84,6 +88,7 @@
     private bool ignoreBlacklists;
     private bool openContainers;
     private bool openSafes;
+    private bool useAnyAmmo;
     private string ammoText = "";
     private string meleeText = "";
     private string keyBlacklistText = "";
@@ -102,6 +107,7 @@
         ignoreBlacklists = config.IgnoreBlacklists;
         openContainers = config.OpenContainers;
         openSafes = config.OpenSafes;
+        useAnyAmmo = config.UseAnyAmmo;
         ammoText = string.Join("\n", config.AmmoTemplateIds);
         meleeText = string.Join("\n", config.MeleeWeaponTemplateIds);
         keyBlacklistText = string.Join("\n", config.BlacklistedKeyIds);
@@ -143,6 +149,7 @@
             IgnoreBlacklists = ignoreBlacklists,
             OpenContainers = openContainers,
             OpenSafes = openSafes,
+            UseAnyAmmo = useAnyAmmo,
             AmmoTemplateIds = ammo,
             MeleeWeaponTemplateIds = melee,
             BlacklistedKeyIds = keys,

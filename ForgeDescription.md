@@ -8,6 +8,7 @@ Which ammo and melee weapons work is set in the **Server Information Center (SIC
 - **Keycard doors** stay closed by default. Turn on "Keycard doors can be opened" to include them.
 - **Blast open any door** opens any door, including doors with no key. Keycard doors still follow the keycard setting.
 - **Open containers** opens any car trunk. **Open safes** opens any safe. Each has its own switch.
+- **Use any ammo** lets any ammo and any melee weapon work, ignoring the lists.
 - Blacklist doors by **key or keycard ID** or by **door ID**. "Ignore Key/Keycard list" switches the blacklists off without deleting them.
 - Everything is off by default except the basic key-locked door opening.
 
